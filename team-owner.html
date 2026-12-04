@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in to manage your football team's profile." />
+    <title>Team Owner — Football</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261203-owner-notifications-1" />
+  </head>
+  <body class="team-owner-page">
+    <main class="team-owner-shell">
+      <nav id="team-owner-public-navigation">
+        <a class="button button-secondary login-registration-button team-owner-registration-link" href="register.html">
+          <span aria-hidden="true">＋</span><span>Player registration</span><b aria-hidden="true">→</b>
+        </a>
+
+        <a class="login-admin-toggle team-owner-admin-entry" href="admin-login.html">
+          <span class="login-admin-toggle-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-9 0h9.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h.5Zm4.5 4v3" />
+            </svg>
+          </span>
+          <span class="login-admin-toggle-copy"><strong>Admin Login</strong><small>Authorized admin access</small></span>
+          <b aria-hidden="true">→</b>
+        </a>
+      </nav>
+
+      <section class="team-owner-auth hidden" id="team-owner-verifying" role="status" aria-live="polite">
+        <p class="eyebrow">TEAM OWNER ACCESS</p>
+        <h1>Checking your team account</h1>
+        <p class="muted" id="team-owner-verification-message">Please wait while we verify your access.</p>
+        <button class="button button-secondary hidden" id="team-owner-retry-verification" type="button">Try again</button>
+      </section>
+      <section class="team-owner-auth" id="team-owner-login">
+        <p class="eyebrow">TEAM OWNER ACCESS</p>
+        <h1>Sign in to your team</h1>
+        <p class="muted">Use the email address that received your password setup link.</p>
+        <form id="team-owner-login-form">
+          <label class="form-label">Email
+            <input name="email" type="email" autocomplete="username" required />
+          </label>
+          <label class="form-label">Password
+            <input name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <div class="team-owner-message hidden" id="team-owner-login-message" role="alert"></div>
+          <button class="button button-primary full-width" type="submit">Sign in <span>→</span></button>
+        </form>
+        <button class="login-text-button team-owner-forgot" id="team-owner-forgot-password" type="button">Forgot password?</button>
+      </section>
+
+      <section class="team-owner-dashboard hidden" id="team-owner-dashboard">
+        <header class="team-owner-dashboard-header">
+          <div>
+            <p class="eyebrow">YOUR TEAM</p>
+            <h1 id="team-owner-team-name"></h1>
+            <p class="muted" id="team-owner-email"></p>
+          </div>
+          <div class="team-owner-header-actions">
+            <div class="notification-control" id="team-owner-notification-control">
+              <button class="notification-toggle" id="team-owner-notification-toggle" type="button" aria-label="Notifications" aria-controls="team-owner-notification-panel" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+                <span class="notification-count hidden" id="team-owner-notification-count">0</span>
+              </button>
+              <div class="notification-panel hidden" id="team-owner-notification-panel" role="region" aria-label="Admin notifications">
+                <div class="notification-panel-heading">
+                  <div><strong>Admin notifications</strong><small>Updates from your league Admin</small></div>
+                  <span class="notification-heading-count" id="team-owner-notification-total">0</span>
+                </div>
+                <div class="notification-list" id="team-owner-notification-list"></div>
+              </div>
+            </div>
+            <button class="button button-secondary" id="team-owner-signout" type="button">Sign out</button>
+          </div>
+        </header>
+        <nav class="team-owner-menu" aria-label="Team Owner menu">
+          <button type="button" class="active" data-owner-view="profile" aria-current="page">Team profile</button>
+          <button type="button" data-owner-view="points">Points table</button>
+          <button type="button" data-owner-view="matches">Match management</button>
+          <button type="button" data-owner-view="players">Team players</button>
+        </nav>
+        <div class="team-owner-data-message hidden" id="team-owner-data-message" role="status" aria-live="polite"></div>
+        <section class="team-owner-view" id="team-owner-view-profile">
+          <section class="team-owner-profile-card">
+            <div class="team-owner-profile-heading">
+              <span class="team-owner-logo" id="team-owner-logo">⚑</span>
+              <div><p class="eyebrow">TEAM PROFILE</p><h2>Edit your profile</h2><p class="muted">Changes appear in the Admin dashboard.</p></div>
+            </div>
+            <form id="team-owner-profile-form">
+              <label class="form-label">Team name
+                <input name="name" type="text" maxlength="40" required />
+              </label>
+              <label class="form-label">Short name
+                <input name="shortName" type="text" maxlength="3" />
+              </label>
+              <label class="form-label">Coach
+                <input name="coach" type="text" maxlength="50" />
+              </label>
+              <label class="form-label">Home ground
+                <input name="homeGround" type="text" maxlength="60" />
+              </label>
+              <label class="form-label span-two">About the team
+                <textarea name="description" rows="4" maxlength="240"></textarea>
+              </label>
+              <label class="form-label span-two">Team logo
+                <input name="logo" type="file" accept="image/*" />
+                <small class="field-hint">Optional · JPG, PNG, or WebP. The image is resized before saving.</small>
+              </label>
+              <div class="team-owner-message hidden" id="team-owner-profile-message" role="status" aria-live="polite"></div>
+              <button class="button button-primary full-width" type="submit">Save team profile <span>→</span></button>
+            </form>
+          </section>
+        </section>
+        <section class="team-owner-view hidden" id="team-owner-view-points">
+          <section class="team-owner-data-card">
+            <div class="team-owner-data-heading"><div><p class="eyebrow">LEAGUE STANDINGS</p><h2>Points table</h2></div></div>
+            <div class="team-owner-table-wrap">
+              <table class="team-owner-table">
+                <thead><tr><th>Position</th><th>Team</th><th>Played</th><th>Won</th><th>Draw</th><th>Lost</th><th>Points</th></tr></thead>
+                <tbody id="team-owner-points-body"></tbody>
+              </table>
+            </div>
+            <p class="team-owner-empty hidden" id="team-owner-points-empty">No registered teams in the points table yet.</p>
+            <p class="team-owner-data-note">Only paid teams and completed league or round-robin matches count. Win = 1 point, draw = 1 point.</p>
+          </section>
+        </section>
+        <section class="team-owner-view hidden" id="team-owner-view-matches">
+          <section class="team-owner-data-card">
+            <div class="team-owner-data-heading"><div><p class="eyebrow">YOUR TEAM FIXTURES</p><h2>Match management</h2><p class="muted">View your team’s league and tournament fixtures. Match changes are managed by the Admin.</p></div></div>
+            <div class="team-owner-match-list" id="team-owner-match-list"></div>
+            <p class="team-owner-empty hidden" id="team-owner-matches-empty">No fixtures for this team yet.</p>
+          </section>
+        </section>
+        <section class="team-owner-view hidden" id="team-owner-view-players">
+          <section class="team-owner-data-card">
+            <div class="team-owner-data-heading"><div><p class="eyebrow">YOUR ROSTER</p><h2>Team players</h2><p class="muted">Player details for your team only. Payment information is not included.</p></div><button class="button button-secondary" id="team-owner-download-players" type="button">Download CSV</button></div>
+            <div class="team-owner-table-wrap">
+              <table class="team-owner-table">
+                <thead><tr><th>Player</th><th>Age</th><th>Position</th><th>Category</th><th>Jersey</th><th>Size</th></tr></thead>
+                <tbody id="team-owner-players-body"></tbody>
+              </table>
+            </div>
+            <p class="team-owner-empty hidden" id="team-owner-players-empty">No players are assigned to this team yet.</p>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js?v=20261203-owner-notifications-1"></script>
+    <script src="team-owner-login.js?v=20261203-owner-auth-2"></script>
+    <script src="team-owner.js?v=20261203-owner-notifications-1"></script>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ajacartbogiawalt@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isTeamOwner(teamId) {
+      let ownerPath = /databases/$(database)/documents/teamOwners/$(request.auth.uid);
+      let assignmentPath = /databases/$(database)/documents/teamOwnerTeams/$(teamId);
+      return request.auth != null
+        && exists(ownerPath)
+        && get(ownerPath).data.active == true
+        && get(ownerPath).data.teamId == teamId
+        && exists(assignmentPath)
+        && get(assignmentPath).data.uid == request.auth.uid;
+    }
+
+    function validTeamProfile(profile) {
+      return profile.keys().hasOnly(['name', 'shortName', 'coach', 'homeGround', 'description', 'logo'])
+        && profile.name is string
+        && profile.name.size() > 0
+        && profile.name.size() <= 40
+        && profile.shortName is string
+        && profile.shortName.size() <= 3
+        && profile.coach is string
+        && profile.coach.size() <= 50
+        && profile.homeGround is string
+        && profile.homeGround.size() <= 60
+        && profile.description is string
+        && profile.description.size() <= 240
+        && profile.logo is string
+        && profile.logo.size() < 500000
+        && (profile.logo == ''
+          || profile.logo.matches('^data:image/webp;base64,[A-Za-z0-9+/]+=*$'));
+    }
+
+    function validRegistrationPlayer(player) {
+      return player.keys().hasOnly([
+          'id', 'name', 'age', 'position', 'category', 'jerseyNumber', 'jerseySize',
+          'teamId', 'approvalStatus', 'registrationFee', 'paymentStatus',
+          'createdAt', 'photo'
+        ])
+        && player.id is string
+        && player.name is string
+        && player.name.size() > 0
+        && player.name.size() <= 50
+        && player.age is int
+        && player.age >= 15
+        && player.age <= 60
+        && player.position in [
+          'Goalkeeper', 'Defender', 'Midfielder', 'Forward',
+          'গোলকিপার', 'ডিফেন্ডার', 'মিডফিল্ডার', 'ফরোয়ার্ড'
+        ]
+        && player.category is string
+        && player.category.size() > 0
+        && player.category.size() <= 40
+        && player.jerseyNumber is int
+        && player.jerseyNumber >= 0
+        && player.jerseyNumber <= 99
+        && player.jerseySize in ['XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL']
+        && player.teamId == null
+        && player.approvalStatus == 'pending'
+        && player.registrationFee == get(/databases/$(database)/documents/settings/public).data.playerRegistrationFee
+        && player.paymentStatus == 'unpaid'
+        && player.createdAt is int
+        && (player.photo == null || (player.photo is string && player.photo.size() < 500000));
+    }
+
+    match /league/state {
+      allow read, write: if isAdmin();
+    }
+
+    match /settings/public {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /teamOwners/{uid} {
+      allow get: if isAdmin()
+        || (request.auth != null
+          && request.auth.uid == uid
+          && resource.data.active == true
+          && exists(/databases/$(database)/documents/teamOwnerTeams/$(resource.data.teamId))
+          && get(/databases/$(database)/documents/teamOwnerTeams/$(resource.data.teamId)).data.uid == uid);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /teamOwnerTeams/{teamId} {
+      allow get: if isAdmin()
+        || (request.auth != null
+          && resource.data.uid == request.auth.uid
+          && exists(/databases/$(database)/documents/teamOwners/$(request.auth.uid))
+          && get(/databases/$(database)/documents/teamOwners/$(request.auth.uid)).data.active == true
+          && get(/databases/$(database)/documents/teamOwners/$(request.auth.uid)).data.teamId == teamId);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /teamOwnerDashboards/{teamId} {
+      allow get: if isAdmin() || isTeamOwner(teamId);
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /teamProfiles/{teamId} {
+      allow get: if isAdmin() || isTeamOwner(teamId);
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isTeamOwner(teamId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['name', 'shortName', 'coach', 'homeGround', 'description', 'logo'])
+          && validTeamProfile(request.resource.data));
+    }
+
+    match /registrations/{registrationId} {
+      allow create: if (request.auth == null || isAdmin())
+        && request.resource.data.keys().hasOnly(['player', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is int
+        && request.resource.data.player is map
+        && validRegistrationPlayer(request.resource.data.player)
+        && request.resource.data.player.id == registrationId
+        && request.resource.data.createdAt == request.resource.data.player.createdAt;
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'processed';
+      allow delete: if isAdmin();
+    }
+  }
+}

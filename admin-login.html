@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Manage football league registrations, drafts, teams, and matches from one admin dashboard."
+    />
+    <title>Football — Football Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261203-premium-league-setup-2" />
+  </head>
+  <body>
+    <section class="login-page firebase-auth-gate" id="firebase-auth-gate" aria-label="Admin sign in">
+      <main class="login-shell">
+        <aside class="login-art" aria-hidden="true">
+          <a class="brand login-brand" href="admin-login.html">
+            <span class="brand-mark">F</span>
+            <span class="brand-copy"><strong>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+          </a>
+          <div class="login-art-copy">
+            <span class="login-overline"><span class="live-dot"></span> LEAGUE MANAGEMENT</span>
+            <h1>Your league,<br /><span>under your control</span></h1>
+            <p>নিরাপদে সাইন ইন করে প্লেয়ার, টিম ও ম্যাচ পরিচালনা করুন।</p>
+          </div>
+          <div class="login-art-visual">
+            <div class="login-pitch"><span class="pitch-halfway"></span><span class="pitch-center-circle"></span><span class="pitch-center-spot"></span><span class="pitch-box pitch-box-left"></span><span class="pitch-box pitch-box-right"></span><span class="login-football">⚽</span></div>
+            <div class="login-art-card"><span>SEASON · 2026</span><strong>League command center</strong></div>
+            <div class="login-art-score"><span>ADMIN PORTAL</span><strong>Built for the game</strong></div>
+          </div>
+          <p class="login-art-footer"><span>SECURE ADMIN ACCESS</span><span>FOOTBALL · 2026</span></p>
+        </aside>
+        <section class="login-panel">
+          <div class="login-panel-inner">
+            <a class="brand login-mobile-brand" href="admin-login.html">
+              <span class="brand-mark">F</span>
+              <span class="brand-copy"><strong>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+            </a>
+            <a class="button button-secondary login-registration-button" href="register.html">
+              <span aria-hidden="true">＋</span><span>Player registration</span><b aria-hidden="true">→</b>
+            </a>
+            <button class="login-admin-toggle" id="admin-login-toggle" type="button" aria-expanded="false" aria-controls="admin-login-content">
+              <span class="login-admin-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-9 0h9.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h.5Zm4.5 4v3" />
+                </svg>
+              </span>
+              <span class="login-admin-toggle-copy"><strong>Admin Login</strong><small>Authorized admin access</small></span>
+              <b aria-hidden="true">⌄</b>
+            </button>
+            <div class="login-admin-content" id="admin-login-content" hidden>
+              <div class="login-heading">
+                <p class="eyebrow">ADMIN ACCESS</p>
+                <h2>Sign in to your dashboard</h2>
+                <p class="muted">Use your authorized admin email to continue.</p>
+              </div>
+              <div class="login-auth-card">
+                <form class="login-form" id="firebase-login-form">
+                  <label class="form-label">Email
+                    <input name="email" type="email" autocomplete="username" required />
+                  </label>
+                  <label class="form-label">Password
+                    <span class="login-password-control">
+                      <input name="password" type="password" autocomplete="current-password" required />
+                      <button class="login-password-toggle" id="firebase-password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" />
+                          <circle cx="12" cy="12" r="2.5" />
+                          <path class="login-password-slash" d="m4 4 16 16" />
+                        </svg>
+                      </button>
+                    </span>
+                  </label>
+                  <div class="login-form-meta">
+                    <span><i class="login-status-dot"></i> Authorized admin account</span>
+                    <button class="login-text-button" id="firebase-forgot-password" type="button">Forgot password?</button>
+                  </div>
+                  <button class="button button-primary login-submit" type="submit">
+                    <span class="login-submit-label">Sign in securely</span>
+                    <b class="login-submit-arrow" aria-hidden="true">→</b>
+                    <span class="login-submit-spinner hidden" aria-hidden="true"></span>
+                  </button>
+                </form>
+              </div>
+              <p class="login-help"><span aria-hidden="true">ⓘ</span><span>If your email is not verified, signing in will send a verification link.</span></p>
+              <a class="login-admin-account-link" href="admin-account.html">
+                <span>Create the authorized admin account</span><span aria-hidden="true">→</span>
+              </a>
+              <div class="login-message hidden" id="firebase-auth-message" role="status" aria-live="polite"></div>
+            </div>
+            <section class="team-owner-auth login-page-team-owner" id="team-owner-login">
+              <p class="eyebrow">TEAM OWNER ACCESS</p>
+              <h1>Sign in to your team</h1>
+              <p class="muted">Use the email address that received your password setup link.</p>
+              <form id="team-owner-login-form">
+                <label class="form-label">Email
+                  <input name="email" type="email" autocomplete="username" required />
+                </label>
+                <label class="form-label">Password
+                  <input name="password" type="password" autocomplete="current-password" required />
+                </label>
+                <div class="team-owner-message hidden" id="team-owner-login-message" role="alert"></div>
+                <button class="button button-primary full-width" type="submit">Sign in <span>→</span></button>
+              </form>
+              <button class="login-text-button team-owner-forgot" id="team-owner-forgot-password" type="button">Forgot password?</button>
+            </section>
+          </div>
+        </section>
+      </main>
+    </section>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Football হোম">
+        <span class="brand-mark"><span data-logo-fallback>F</span><img data-league-logo alt="লিগের লোগো" hidden /></span>
+        <span class="brand-copy"><strong data-league-name>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+      </a>
+
+      <div class="sidebar-label">মেনু</div>
+      <nav class="navigation" aria-label="প্রধান নেভিগেশন">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>ড্যাশবোর্ড</button>
+        <button class="nav-link" data-view="players"><span class="nav-icon">♙</span>প্লেয়ার</button>
+        <button class="nav-link" data-view="approvals"><span class="nav-icon">✓</span>রেজিস্ট্রেশন অনুমোদন <span class="nav-count hidden" id="approval-nav-count">০</span></button>
+        <button class="nav-link" data-view="payments"><span class="nav-icon">৳</span>ফি ও পেমেন্ট</button>
+        <button class="nav-link" data-view="player-categories"><span class="nav-icon">▦</span>Player Category</button>
+        <button class="nav-link" data-view="draft"><span class="nav-icon">⇄</span>প্লেয়ার ড্রাফট</button>
+        <button class="nav-link" data-view="lottery-draw"><span class="nav-icon">🎲</span>Lottery Draw</button>
+        <button class="nav-link" data-view="teams"><span class="nav-icon">⚑</span>টিম ম্যানেজমেন্ট</button>
+        <button class="nav-link" data-view="point-table"><span class="nav-icon">▤</span>পয়েন্ট টেবিল</button>
+        <button class="nav-link" data-view="matches"><span class="nav-icon">◷</span>ম্যাচ ম্যানেজমেন্ট</button>
+        <button class="nav-link" data-view="league-setup"><span class="nav-icon">⚙</span>লিগ ও টুর্নামেন্ট সেটআপ</button>
+        <a class="nav-link" href="register.html" target="_blank" rel="noopener"><span class="nav-icon">＋</span>রেজিস্ট্রেশন লিংক</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="season-card">
+          <div class="season-icon">◷</div>
+          <div><small>চলতি সিজন</small><strong id="sidebar-season-name" data-season-name>২০২৬ · সিজন ১</strong></div>
+          <span class="live-dot" aria-label="চলমান"></span>
+        </div>
+        <div class="profile">
+          <button class="profile-identity" id="firebase-profile-edit" type="button" aria-label="Edit admin profile" title="Edit admin profile">
+            <span class="avatar admin-avatar" id="admin-sidebar-avatar">A</span>
+            <span class="profile-copy"><strong id="firebase-admin-name" data-locale-skip>Admin</strong><small id="firebase-admin-email">League manager</small></span>
+          </button>
+          <button class="icon-button" id="firebase-signout" data-firebase-signout type="button" aria-label="Sign out" title="Sign out">↪</button>
+        </aside>
+      </div>
+    </aside>
+
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="মেনু বন্ধ করুন"></button>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-label="মেনু খুলুন" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb"><span data-league-name>Football</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">ড্যাশবোর্ড</strong></div>
+        <div class="topbar-right">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">☾</button>
+          <div class="notification-control" id="notification-control">
+            <button class="notification-toggle" id="notification-toggle" type="button" aria-label="নোটিফিকেশন" aria-controls="notification-panel" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+              <span class="notification-count hidden" id="notification-count">০</span>
+            </button>
+            <div class="notification-panel hidden" id="notification-panel" role="region" aria-label="নোটিফিকেশন">
+              <div class="notification-panel-heading">
+                <div><strong>নোটিফিকেশন</strong><small>ম্যাচ, পেমেন্ট ও অ্যাডমিন নোট</small></div>
+                <div class="notification-heading-actions">
+                  <span class="notification-heading-count" id="notification-total">০</span>
+                </div>
+              </div>
+              <div class="notification-list" id="notification-list"></div>
+              <div class="notification-compose">
+                <div class="notification-compose-heading">
+                  <strong>অ্যাডমিন নোট লিখুন</strong>
+                  <small>নোটগুলো Firebase-এ সংরক্ষণ হবে।</small>
+                </div>
+                <form id="admin-notification-form">
+                  <label class="sr-only" for="admin-notification-message">আপনার নোট লিখুন</label>
+                  <textarea id="admin-notification-message" name="message" rows="2" maxlength="240" required placeholder="লিগের আপডেট লিখুন..."></textarea>
+                  <div class="notification-compose-actions">
+                    <small><span id="notification-character-count">০</span>/২৪০</small>
+                    <button class="button button-primary" type="submit">নোট পোস্ট করুন <span>↗</span></button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <span class="season-pill"><span class="live-dot"></span> সিজন চলছে</span>
+          <div class="top-avatar" id="admin-top-avatar" aria-hidden="true">A</div>
+          <button class="button button-secondary topbar-signout" id="firebase-topbar-signout" data-firebase-signout type="button" aria-label="Log out" title="Log out">
+            <span class="topbar-signout-icon" aria-hidden="true">↪</span><span class="topbar-signout-label">Log out</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading dashboard-heading">
+            <div>
+              <p class="eyebrow">বুধবার, ৪ নভেম্বর ২০২৬</p>
+              <h1>স্বাগতম, অ্যাডমিন <span class="wave">✦</span></h1>
+              <p class="muted">আপনার লিগের আজকের অবস্থা এক নজরে দেখে নিন।</p>
+            </div>
+            <button class="button button-primary" data-action="register"><span>＋</span> প্লেয়ার রেজিস্টার</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon mint">♙</span><span class="stat-trend">↗ ১২%</span></div>
+              <p>মোট প্লেয়ার</p><div class="stat-value" id="stat-players">০</div><small>রেজিস্টার করা প্লেয়ার</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon violet">⚑</span><span class="stat-trend">এই সিজন</span></div>
+              <p>সক্রিয় টিম</p><div class="stat-value" id="stat-teams">০</div><small>লিগে অংশগ্রহণ করছে</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon amber">⇄</span><span class="stat-trend neutral">ড্রাফট স্ট্যাটাস</span></div>
+              <div class="stat-inline"><div class="stat-value" id="stat-undrafted">০</div><span class="mini-status">চলমান</span></div><p class="stat-label">ড্রাফটে বাকি</p><small>দল পাওয়ার অপেক্ষায়</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon blue">◎</span><span class="stat-trend">রোস্টার</span></div>
+              <div class="stat-inline"><div class="stat-value" id="stat-drafted">০</div><span class="stat-unit">players</span></div><p class="stat-label">ড্রাফট সম্পন্ন</p><small>নিজ নিজ দলে যুক্ত</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel players-panel">
+              <div class="panel-heading">
+                <div><h2>সাম্প্রতিক প্লেয়ার</h2><p>লিগে যোগ দেওয়া সর্বশেষ প্লেয়াররা</p></div>
+                <button class="text-button" data-navigate="players">সব প্লেয়ার দেখুন <span>→</span></button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>প্লেয়ার</th><th>পজিশন</th><th>বয়স</th><th>স্ট্যাটাস</th></tr></thead>
+                  <tbody id="recent-players"></tbody>
+                </table>
+                <div class="empty-state hidden" id="recent-empty"><span class="empty-icon">♙</span><strong>এখনো কোনো প্লেয়ার নেই</strong><p>প্রথম প্লেয়ার রেজিস্টার করে শুরু করুন।</p><button class="button button-secondary" data-action="register">প্লেয়ার রেজিস্টার</button></div>
+              </div>
+            </section>
+
+            <section class="panel draft-panel">
+              <div class="panel-heading">
+                <div><h2>ড্রাফট রুম</h2><p>প্লেয়ারকে দলে যুক্ত করুন</p></div>
+                <span class="draft-live"><span class="live-dot"></span> লাইভ</span>
+              </div>
+              <div class="draft-progress">
+                <div class="progress-label"><span>ড্রাফট প্রগ্রেস</span><strong id="draft-progress-label">০%</strong></div>
+                <div class="progress-track"><span id="draft-progress-bar"></span></div>
+              </div>
+              <div class="draft-spotlight" id="draft-spotlight"></div>
+              <button class="button button-dark full-width" data-navigate="draft">ড্রাফট রুমে যান <span>→</span></button>
+            </section>
+          </div>
+
+          <section class="panel teams-overview">
+            <div class="panel-heading">
+              <div><h2>টিম সমূহ</h2><p>লিগে অংশ নেওয়া দলগুলোর সারসংক্ষেপ</p></div>
+              <button class="text-button" data-navigate="teams">সব টিম দেখুন <span>→</span></button>
+            </div>
+            <div class="team-grid" id="dashboard-teams"></div>
+          </section>
+          <footer class="footer-note">© ২০২৬ Football <span>·</span> আপনার লিগ, আপনার নিয়ম।</footer>
+        </section>
+
+        <section class="view" id="view-players">
+          <div class="page-heading">
+            <div><p class="eyebrow">প্লেয়ার ডিরেক্টরি</p><h1>প্লেয়ার <span class="heading-count" id="players-heading-count">০</span></h1><p class="muted">সব রেজিস্টার্ড প্লেয়ার এক জায়গা থেকে ম্যানেজ করুন।</p></div>
+            <div class="page-actions"><a class="button button-secondary" href="register.html" target="_blank" rel="noopener">রেজিস্ট্রেশন লিংক <span>↗</span></a>
+            <button class="button button-primary" data-action="register"><span>＋</span> নতুন প্লেয়ার</button>
+            </div>
+          </div>
+          <section class="panel directory-panel">
+            <div class="directory-toolbar">
+              <div class="search-wrap"><span>⌕</span><input id="player-search" type="search" placeholder="নাম বা পজিশন দিয়ে খুঁজুন..." aria-label="প্লেয়ার খুঁজুন" /></div>
+              <select id="player-filter" class="select-control" aria-label="প্লেয়ার স্ট্যাটাস"><option value="all">সব প্লেয়ার</option><option value="pending">অনুমোদনের অপেক্ষায়</option><option value="available">ড্রাফটে আছে</option><option value="drafted">দলে যুক্ত</option></select>
+              <button class="button button-secondary export-button" id="export-players" type="button"><span>↓</span> Excel ডাউনলোড</button>
+            </div>
+            <div class="table-wrap">
+              <table class="directory-table">
+                <thead><tr><th>প্লেয়ার</th><th>জার্সি নং</th><th>জার্সি সাইজ</th><th>পজিশন</th><th>ক্যাটাগরি</th><th>বয়স</th><th>স্ট্যাটাস</th><th>টিম</th><th>অ্যাকশন</th></tr></thead>
+                <tbody id="players-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="players-empty"><span class="empty-icon">⌕</span><strong>কোনো প্লেয়ার পাওয়া যায়নি</strong><p>সার্চ বা ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।</p></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-approvals">
+          <div class="page-heading">
+            <div><p class="eyebrow">অ্যাডমিন রিভিউ</p><h1>রেজিস্ট্রেশন অনুমোদন <span class="heading-count" id="approval-heading-count">০ অপেক্ষমাণ</span></h1><p class="muted">নতুন প্লেয়ারদের তথ্য যাচাই করে অনুমোদন দিন। অনুমোদিত প্লেয়াররাই ড্রাফটে দেখা যাবে।</p></div>
+          </div>
+          <section class="panel approvals-panel">
+            <div class="panel-heading"><div><h2>অনুমোদনের অপেক্ষায়</h2><p id="approval-list-caption">নতুন রেজিস্ট্রেশনগুলো যাচাই করুন</p></div><span class="approval-review-badge">অ্যাডমিন রিভিউ</span></div>
+            <div class="approval-list" id="approval-list"></div>
+            <div class="empty-state hidden" id="approval-empty"><span class="empty-icon">✓</span><strong>সব রেজিস্ট্রেশন যাচাই করা হয়েছে</strong><p>নতুন প্লেয়ার রেজিস্টার হলে এখানে দেখা যাবে।</p></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-payments">
+          <div class="page-heading payment-hero">
+            <div class="payment-hero-copy"><p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> <span>·</span> রেজিস্ট্রেশন কালেকশন</p><h1>ফি ও পেমেন্ট</h1><p class="muted">প্লেয়ার ও টিমের ফি পরিচালনা করুন, পেমেন্ট আপডেট করুন এবং Paid তালিকা দেখুন।</p><div class="payment-hero-tags"><span><span class="live-dot"></span> পেমেন্ট ট্র্যাকিং</span><span>৳ BDT</span></div></div>
+            <div class="payment-hero-art" aria-hidden="true"><span class="payment-hero-orbit"></span><span class="payment-hero-coin">৳</span><span class="payment-hero-caption"><strong>PAYMENT CENTER</strong><small>ফি ব্যবস্থাপনা</small></span></div>
+          </div>
+          <div class="payment-summary-grid">
+            <article class="payment-summary-card"><span class="payment-summary-icon received">✓</span><div><small>প্লেয়ার Paid</small><strong id="player-payment-paid-total">৳০</strong><span><b id="player-payment-paid-count">০</b> জন প্লেয়ার</span></div></article>
+            <article class="payment-summary-card"><span class="payment-summary-icon team-received">✓</span><div><small>টিম Paid</small><strong id="team-payment-paid-total">৳০</strong><span><b id="team-payment-paid-count">০</b>টি টিম</span></div></article>
+            <article class="payment-summary-card"><span class="payment-summary-icon due">৳</span><div><small>প্লেয়ার বকেয়া</small><strong id="player-payment-due-total">৳০</strong><span><b id="player-payment-due-count">০</b> জন প্লেয়ারের পেমেন্ট বাকি</span></div></article>
+            <article class="payment-summary-card"><span class="payment-summary-icon team-due">৳</span><div><small>টিম বকেয়া</small><strong id="team-payment-due-total">৳০</strong><span><b id="team-payment-due-count">০</b>টি টিমের পেমেন্ট বাকি</span></div></article>
+          </div>
+          <section class="panel payment-section payment-player-section">
+            <div class="panel-heading payment-group-heading"><span class="payment-panel-icon player-payment-icon">♙</span><div><h2>প্লেয়ার পেমেন্ট</h2><p>Paid করলে প্লেয়ারটি নিচের Paid তালিকায় সরবে।</p></div><span class="payment-group-label">PLAYER PAYMENTS</span></div>
+            <section class="payment-list-section">
+              <div class="payment-list-heading unpaid-heading"><h3>Unpaid <span id="unpaid-players-count">০</span></h3><span>পেমেন্ট বাকি</span></div>
+              <div class="table-wrap"><table class="payment-table"><thead><tr><th>প্লেয়ার</th><th>পজিশন</th><th>রেজিস্ট্রেশন ফি</th><th>অবস্থা</th></tr></thead><tbody id="unpaid-player-payments-table"></tbody></table><div class="empty-state hidden payment-empty" id="unpaid-players-empty"><strong>কোনো Unpaid প্লেয়ার নেই</strong></div></div>
+            </section>
+            <section class="payment-list-section">
+              <div class="payment-list-heading paid-heading"><h3>Paid <span id="paid-players-count">০</span></h3><span>পেমেন্ট সম্পন্ন</span></div>
+              <div class="table-wrap"><table class="payment-table"><thead><tr><th>প্লেয়ার</th><th>পজিশন</th><th>রেজিস্ট্রেশন ফি</th><th>অবস্থা</th></tr></thead><tbody id="paid-player-payments-table"></tbody></table><div class="empty-state hidden payment-empty" id="paid-players-empty"><strong>Paid তালিকায় এখনো কেউ নেই</strong></div></div>
+            </section>
+          </section>
+          <section class="panel payment-section payment-team-section">
+            <div class="panel-heading payment-group-heading"><span class="payment-panel-icon team-payment-icon">♜</span><div><h2>টিম পেমেন্ট</h2><p>Paid করলে টিমটি নিচের Paid তালিকায় সরবে।</p></div><span class="payment-group-label">TEAM PAYMENTS</span></div>
+            <section class="payment-list-section">
+              <div class="payment-list-heading unpaid-heading"><h3>Unpaid <span id="unpaid-teams-count">০</span></h3><span>পেমেন্ট বাকি</span></div>
+              <div class="table-wrap"><table class="payment-table"><thead><tr><th>টিম</th><th>স্কোয়াড</th><th>রেজিস্ট্রেশন ফি</th><th>অবস্থা</th></tr></thead><tbody id="unpaid-team-payments-table"></tbody></table><div class="empty-state hidden payment-empty" id="unpaid-teams-empty"><strong>কোনো Unpaid টিম নেই</strong></div></div>
+            </section>
+            <section class="payment-list-section">
+              <div class="payment-list-heading paid-heading"><h3>Paid <span id="paid-teams-count">০</span></h3><span>পেমেন্ট সম্পন্ন</span></div>
+              <div class="table-wrap"><table class="payment-table"><thead><tr><th>টিম</th><th>স্কোয়াড</th><th>রেজিস্ট্রেশন ফি</th><th>অবস্থা</th></tr></thead><tbody id="paid-team-payments-table"></tbody></table><div class="empty-state hidden payment-empty" id="paid-teams-empty"><strong>Paid তালিকায় এখনো কোনো টিম নেই</strong></div></div>
+            </section>
+          </section>
+        </section>
+
+        <section class="view" id="view-player-categories">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow">Paid player organization</p>
+              <h1>Player Category <span class="heading-count" id="player-category-paid-count">0 paid</span></h1>
+              <p class="muted">Only paid players appear here. Assign each one a category from A to Z before the Lottery Draw.</p>
+            </div>
+          </div>
+          <section class="panel directory-panel player-category-panel">
+            <div class="panel-heading">
+              <div><h2>Paid players</h2><p id="player-category-list-caption">Assign categories to eligible players</p></div>
+              <span class="status-badge" id="player-category-unassigned-count">0 unassigned</span>
+            </div>
+            <div class="table-wrap">
+              <table class="directory-table">
+                <thead><tr><th>Player</th><th>Position</th><th>Team</th><th>Category (A–Z)</th><th>Action</th></tr></thead>
+                <tbody id="player-category-table"></tbody>
+              </table>
+              <div class="empty-state hidden" id="player-category-empty"><span class="empty-icon">A–Z</span><strong>No paid players yet</strong><p>Players will appear here after their payment is marked Paid.</p></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-draft">
+          <div class="page-heading draft-hero">
+            <div class="draft-hero-copy">
+            <p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> <span>·</span> Player selection</p>
+            <h1>Player draft <span class="heading-count" id="draft-heading-count">0 remaining</span></h1>
+            <p class="muted">Select a player and assign them to a team.</p>
+            <div class="draft-hero-tags"><span><span class="live-dot"></span> Live draft</span><span>Official <span data-season-name>২০২৬ · সিজন ১</span></span></div>
+            </div>
+            <div class="draft-hero-art" aria-hidden="true">
+              <span class="draft-hero-orbit"></span>
+              <span class="draft-hero-ball">⚽</span>
+              <span class="draft-hero-card"><span class="live-dot"></span><span><strong>DRAFT ROOM</strong><small>Squad selection</small></span></span>
+            </div>
+          </div>
+          <div class="draft-layout">
+            <section class="panel draft-list-panel">
+              <div class="panel-heading"><div><h2>Players in the draft</h2><p id="draft-list-caption">Waiting to be assigned</p></div><span class="draft-live"><span class="live-dot"></span> Live draft</span></div>
+              <div class="draft-player-list" id="draft-player-list"></div>
+              <div class="empty-state hidden" id="draft-empty"><span class="empty-icon">✓</span><strong>সব প্লেয়ার ড্রাফট সম্পন্ন!</strong><p>সবাই এখন নিজ নিজ টিমে যুক্ত।</p></div>
+            </section>
+            <aside class="panel draft-pick-panel">
+              <span class="pick-kicker">Your next pick</span>
+              <div class="pick-card" id="pick-card"></div>
+              <label class="form-label" for="draft-team-select">Assign player to a team</label>
+              <select id="draft-team-select" class="select-control full-width"></select>
+              <button class="button button-primary full-width draft-submit" id="draft-submit">Draft player <span>→</span></button>
+              <p class="helper-text" id="draft-helper">একটি প্লেয়ার বাছাই করুন। প্লেয়ার শুধু একটি টিমে যুক্ত হতে পারবে।</p>
+            </aside>
+          </div>
+          <section class="panel teams-overview draft-teams-overview"><div class="panel-heading"><div><h2>টিম রোস্টার</h2><p>প্রতি টিমের বর্তমান প্লেয়ার সংখ্যা</p></div><button class="text-button" data-navigate="teams">টিম ম্যানেজ করুন <span>→</span></button></div><div class="team-grid" id="draft-teams"></div></section>
+        </section>
+
+        <section class="view" id="view-lottery-draw">
+          <div class="page-heading lottery-hero">
+            <div class="lottery-hero-copy">
+              <p class="eyebrow"><span data-season-name>2026 · Season 1</span> <span>·</span> Fair team allocation</p>
+              <h1>Lottery Draw</h1>
+              <p class="muted">Spin to select an approved, paid player from an A–Z category, then choose a team.</p>
+            </div>
+            <div class="lottery-hero-icon" aria-hidden="true">🎲</div>
+          </div>
+          <div class="lottery-summary-grid">
+            <article class="lottery-summary-card"><span class="lottery-summary-icon">♙</span><div><small>Paid players awaiting a draw</small><strong id="lottery-player-count">0</strong></div></article>
+            <article class="lottery-summary-card"><span class="lottery-summary-icon">⚑</span><div><small>Teams with space</small><strong id="lottery-team-count">0</strong></div></article>
+            <article class="lottery-summary-card"><span class="lottery-summary-icon">＋</span><div><small>Open roster spaces</small><strong id="lottery-slot-count">0</strong></div></article>
+          </div>
+          <section class="panel lottery-panel">
+            <div class="panel-heading lottery-panel-heading">
+              <span class="lottery-heading-icon">🎲</span>
+              <div><h2>Player lottery</h2><p id="lottery-status" role="status" aria-live="polite">Choose a category and spin to pick a player.</p></div>
+            </div>
+            <div class="lottery-controls">
+              <label class="form-label" for="lottery-category-select">Player category (A–Z)
+                <select id="lottery-category-select" class="select-control"></select>
+              </label>
+            </div>
+            <div class="lottery-spin-layout">
+              <section class="lottery-wheel-panel" aria-label="Random player picker">
+                <div class="lottery-wheel" id="lottery-wheel" aria-hidden="true">
+                  <div class="lottery-wheel-disc"><span>⚽</span></div>
+                  <span class="lottery-wheel-pointer"></span>
+                </div>
+                <div class="lottery-picked-card" aria-live="polite">
+                  <small>Selected player</small>
+                  <strong id="lottery-picked-name">Spin to pick a player</strong>
+                  <span id="lottery-picked-category">No player selected</span>
+                </div>
+                <button class="button button-primary lottery-spin-button" id="lottery-spin" type="button">Spin to select player <span>→</span></button>
+              </section>
+              <aside class="lottery-team-picker">
+                <p class="eyebrow">ASSIGN THE PICK</p>
+                <h3>Choose a team</h3>
+                <label class="form-label" for="lottery-team-select">Team
+                  <select id="lottery-team-select" class="select-control full-width"></select>
+                </label>
+                <button class="button button-primary full-width" id="lottery-assign" type="button" disabled>Assign player to team</button>
+                <p class="helper-text" id="lottery-team-helper">Spin to pick an eligible player first.</p>
+              </aside>
+            </div>
+            <section class="lottery-category-players">
+              <div class="lottery-category-heading"><div><h3>Players in this category</h3><p>Every listed player is included in the spin.</p></div><span id="lottery-category-player-count">0</span></div>
+              <ol class="lottery-category-list" id="lottery-category-list"></ol>
+            </section>
+            <div class="lottery-empty hidden" id="lottery-empty"><span aria-hidden="true">⚽</span><strong id="lottery-empty-title"></strong><p id="lottery-empty-message"></p></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-teams">
+          <div class="page-heading team-management-hero">
+            <div class="team-management-hero-copy"><p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> <span>·</span> League squads</p><h1>Team management</h1><p class="muted">Manage teams, squads, and club profiles in one place.</p><div class="team-management-tags"><span><span class="live-dot"></span> Official squads</span><span>TEAM CENTER</span></div></div>
+            <div class="team-management-hero-art" aria-hidden="true"><span class="team-management-orbit"></span><span class="team-management-flag">⚑</span><span class="team-management-hero-card"><strong>CLUB MANAGEMENT</strong><small>টিম · স্কোয়াড · প্রোফাইল</small></span></div>
+            <button class="button button-primary team-management-create" data-action="create-team"><span>＋</span> নতুন টিম</button>
+          </div>
+          <div class="team-management-grid" id="teams-management"></div>
+          <div class="empty-state hidden standalone-empty" id="teams-empty"><span class="empty-icon">⚑</span><strong>এখনো কোনো টিম তৈরি হয়নি</strong><p>প্লেয়ার ড্রাফট শুরু করতে প্রথম টিমটি তৈরি করুন।</p><button class="button button-primary" data-action="create-team">নতুন টিম তৈরি করুন</button></div>
+          <section class="panel team-owner-accounts-panel" aria-labelledby="team-owner-accounts-title">
+            <div class="panel-heading">
+              <div><h2 id="team-owner-accounts-title">Team Owner accounts</h2><p>প্রতি টিমে সর্বোচ্চ একটি account। Owner শুধু নিজের টিমের profile edit করতে পারবে।</p></div>
+              <span class="team-owner-account-count" id="team-owner-account-count">০ / ০</span>
+            </div>
+            <div class="team-owner-account-list" id="team-owner-account-list"></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-point-table">
+          <div class="page-heading point-table-hero">
+            <div class="point-table-hero-copy">
+              <p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> <span>·</span> লিগ স্ট্যান্ডিংস</p>
+              <h1>পয়েন্ট টেবিল</h1>
+              <p class="muted">শুধু registration fee Paid করা টিমগুলো এখানে থাকবে। ম্যাচের ফল অনুযায়ী পয়েন্ট ও অবস্থান আপডেট হবে।</p>
+              <div class="point-table-hero-tags"><span><span class="live-dot"></span> রেজিস্ট্রেশন সম্পন্ন</span><span>LEAGUE STANDINGS</span></div>
+            </div>
+            <div class="point-table-hero-art" aria-hidden="true"><span>▤</span></div>
+          </div>
+          <div class="point-table-summary">
+            <article><span class="point-summary-icon">♜</span><div><small>নিবন্ধিত টিম</small><strong id="point-table-team-count">০</strong></div></article>
+            <article><span class="point-summary-icon played">◷</span><div><small>সম্পন্ন ম্যাচ</small><strong id="point-table-match-count">০</strong></div></article>
+            <article><span class="point-summary-icon points">★</span><div><small>মোট পয়েন্ট</small><strong id="point-table-total-points">০</strong></div></article>
+          </div>
+          <section class="panel point-table-panel">
+            <div class="panel-heading point-table-heading">
+              <span class="point-table-heading-icon">▤</span>
+              <div><h2>লিগ স্ট্যান্ডিংস</h2><p>জয় ১ পয়েন্ট · ড্র হলে দুই টিমই ১ পয়েন্ট · হার ০ পয়েন্ট</p></div>
+              <span class="point-table-season" data-season-name>২০২৬ · সিজন ১</span>
+            </div>
+            <div class="table-wrap">
+              <table class="standings-table">
+                <thead><tr><th>অবস্থান</th><th>টিম</th><th>ম্যাচ</th><th>জয়</th><th>ড্র</th><th>হার</th><th>পয়েন্ট</th></tr></thead>
+                <tbody id="point-table-body"></tbody>
+              </table>
+              <div class="empty-state hidden" id="point-table-empty"><span class="empty-icon">▤</span><strong>এখনো কোনো নিবন্ধিত টিম নেই</strong><p>ফি ও পেমেন্ট থেকে টিমের registration fee Paid করুন; সম্পন্ন টিমগুলো এখানে দেখা যাবে।</p></div>
+            </div>
+            <p class="point-table-note"><span>ⓘ</span> শুধু Completed ম্যাচের ফল যোগ হয়। সমান পয়েন্টে বেশি জয় পাওয়া টিম এগিয়ে থাকবে।</p>
+          </section>
+        </section>
+
+        <section class="view" id="view-matches">
+          <div class="page-heading match-hero">
+            <div class="match-hero-copy"><p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> <span>·</span> Official fixtures</p><h1>Match management</h1><p class="muted">Manage all league matches, schedules, and statuses in one place.</p><div class="match-hero-tags"><span><span class="live-dot"></span> <span data-season-name>২০২৬ · সিজন ১</span></span><span>MATCH CENTER</span></div></div>
+            <div class="match-hero-side"><div class="match-hero-ball" aria-hidden="true">⚽</div><div class="match-hero-actions"><button class="button match-hero-action" type="button" data-action="create-match"><span>＋</span> ম্যাচ তৈরি করুন</button></div></div>
+          </div>
+          <div class="match-summary-grid">
+            <article class="match-summary-card"><span class="match-summary-icon total">◷</span><div><small>মোট ফিক্সচার</small><strong id="match-summary-total">০</strong><span>সিজনের সব ম্যাচ</span></div></article>
+            <article class="match-summary-card"><span class="match-summary-icon upcoming">⌁</span><div><small>Scheduled</small><strong id="match-summary-scheduled">০</strong><span>নির্ধারিত ম্যাচ</span></div></article>
+            <article class="match-summary-card"><span class="match-summary-icon live">●</span><div><small>Live</small><strong id="match-summary-live">০</strong><span>চলমান ম্যাচ</span></div></article>
+            <article class="match-summary-card"><span class="match-summary-icon completed">✓</span><div><small>Completed</small><strong id="match-summary-completed">০</strong><span>শেষ হওয়া ম্যাচ</span></div></article>
+          </div>
+          <section class="panel matches-panel">
+            <div class="panel-heading matches-panel-heading"><span class="matches-heading-icon">◷</span><div><h2>ম্যাচ ফিক্সচার</h2><p id="matches-caption">নির্ধারিত ও খেলা হয়ে যাওয়া ম্যাচ</p></div><span class="match-total-badge" id="matches-total">০ ম্যাচ</span></div>
+            <div class="matches-list" id="matches-list"></div>
+            <div class="empty-state hidden standalone-empty" id="matches-empty"><span class="empty-icon">◷</span><strong>এখনো কোনো ম্যাচ তৈরি হয়নি</strong><p>শুরু করতে প্রথম ম্যাচের ফিক্সচার তৈরি করুন।</p><button class="button button-primary" type="button" data-action="create-match">ম্যাচ তৈরি করুন</button></div>
+          </section>
+        </section>
+
+        <section class="view" id="view-league-setup">
+          <div id="match-settings" class="match-settings">
+          <div class="match-settings-heading">
+            <div class="settings-hero-copy">
+              <p class="eyebrow">LEAGUE OPERATIONS <span aria-hidden="true">·</span> SETTINGS</p>
+              <h2>লিগ ও টুর্নামেন্ট সেটআপ</h2>
+              <p class="muted">লিগের পরিচয়, টুর্নামেন্ট ফরম্যাট ও রেজিস্ট্রেশন ফি এক জায়গা থেকে সাজিয়ে নিন।</p>
+              <div class="settings-hero-tags"><span>LEAGUE IDENTITY</span><span>TOURNAMENTS</span><span>REGISTRATION</span></div>
+            </div>
+            <div class="settings-hero-widget" aria-hidden="true">
+              <span class="settings-hero-widget-label">SEASON CONTROL</span>
+              <span class="settings-hero-widget-icon">⚙</span>
+              <strong>04</strong>
+              <small>setup modules</small>
+            </div>
+          </div>
+          <section class="panel settings-panel settings-league-panel">
+            <div class="panel-heading settings-panel-heading"><span class="settings-section-icon">⚑</span><div><span class="settings-module-label">01 / IDENTITY</span><h2>লিগ ও সিজন</h2><p>ড্যাশবোর্ডে দেখানো লিগ ও চলতি সিজনের নাম ঠিক করুন।</p></div></div>
+            <form class="settings-form settings-two-column" id="league-settings-form">
+              <label class="form-label">লিগের নাম<input name="leagueName" required maxlength="60" /></label>
+              <label class="form-label">সিজনের নাম<input name="seasonName" required maxlength="40" placeholder="Example: 2026 · Season 1" /></label>
+              <div class="settings-logo-field">
+                <div class="settings-logo-preview"><span data-settings-logo-fallback>F</span><img id="league-logo-preview" alt="League logo preview" hidden /></div>
+                <label class="form-label">League logo<input name="leagueLogo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" /><small class="field-hint">Optional · PNG, JPG, WebP, or GIF · maximum 12 MB</small></label>
+                <button class="button button-secondary" id="remove-league-logo" type="button">লোগো সরান</button>
+              </div>
+              <div class="settings-form-actions"><button class="button button-primary" type="submit">লিগ সেটিংস সেভ করুন</button></div>
+            </form>
+          </section>
+          <section class="panel settings-panel settings-tournament-panel">
+            <div class="panel-heading settings-panel-heading"><span class="settings-section-icon tournament-settings-icon">♜</span><div><span class="settings-module-label">02 / FORMAT</span><h2>টুর্নামেন্ট</h2><p>নতুন টুর্নামেন্ট তৈরির সময় যে ফরম্যাটটি আগে থেকে বাছাই থাকবে।</p></div></div>
+            <form class="settings-form settings-inline-form" id="tournament-settings-form">
+              <label class="form-label">ডিফল্ট ফরম্যাট<select name="defaultTournamentFormat"><option value="single_elimination">Single elimination · নকআউট</option><option value="round_robin">Round robin · লিগ</option></select></label>
+              <button class="button button-primary" type="submit">ফরম্যাট সেভ করুন</button>
+            </form>
+            <div class="settings-format-guide" aria-label="Tournament format guide">
+              <article><span aria-hidden="true">↗</span><div><strong>Single elimination</strong><small>A single loss eliminates a team.</small></div></article>
+              <article><span aria-hidden="true">▤</span><div><strong>Round robin</strong><small>Each team plays every other team.</small></div></article>
+            </div>
+          </section>
+          <section class="panel tournament-panel settings-bracket-panel">
+            <div class="panel-heading tournament-panel-heading"><span class="matches-heading-icon tournament-heading-icon">♜</span><div><span class="settings-module-label">03 / COMPETITIONS</span><h2>টুর্নামেন্ট ব্র্যাকেট</h2><p>অটো-জেনারেটেড নকআউট ও লিগ ফিক্সচার</p></div><span class="match-total-badge" id="tournaments-total">০ টুর্নামেন্ট</span></div>
+            <div class="tournaments-list" id="tournaments-list"></div>
+            <div class="empty-state hidden standalone-empty" id="tournaments-empty"><span class="empty-icon">♜</span><strong>এখনো কোনো টুর্নামেন্ট নেই</strong><p>টিম বেছে নিন; ফরম্যাট অনুযায়ী সব ম্যাচ অটো-জেনারেট হবে।</p><button class="button button-primary" data-action="create-tournament">টুর্নামেন্ট তৈরি করুন</button></div>
+          </section>
+          <section class="panel settings-panel payment-settings-panel settings-fees-panel">
+            <div class="panel-heading payment-settings-heading"><span class="payment-panel-icon">৳</span><div><span class="settings-module-label">04 / REGISTRATION</span><h2>রেজিস্ট্রেশন ফি</h2><p>ফি বদলালে শুধু নতুন রেজিস্ট্রেশনে প্রযোজ্য হবে; আগের রেকর্ড বদলাবে না।</p></div><span class="payment-settings-tag">পরবর্তী রেজিস্ট্রেশনের জন্য</span></div>
+            <div class="payment-settings-grid">
+              <form class="payment-fee-form" id="player-fee-form"><label class="form-label">প্লেয়ার রেজিস্ট্রেশন ফি (BDT)<input id="player-fee-setting" name="fee" type="number" min="0" max="1000000" step="1" required /><small class="field-hint">পরের নতুন প্লেয়ার রেজিস্ট্রেশনে প্রযোজ্য।</small></label><button class="button button-secondary" type="submit">প্লেয়ারের ফি সেভ</button></form>
+              <form class="payment-fee-form" id="team-fee-form"><label class="form-label">টিম রেজিস্ট্রেশন ফি (BDT)<input id="team-fee-setting" name="fee" type="number" min="0" max="1000000" step="1" required /><small class="field-hint">পরের নতুন টিম তৈরিতে প্রযোজ্য।</small></label><button class="button button-secondary" type="submit">টিমের ফি সেভ</button></form>
+            </div>
+          </section>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="modal-backdrop hidden" id="player-modal-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="player-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">নতুন রেজিস্ট্রেশন</p><h2 id="player-modal-title">প্লেয়ার যোগ করুন</h2><p class="modal-fee-hint">রেজিস্ট্রেশন ফি <strong id="player-create-fee">৳১০০</strong> · পেমেন্ট Unpaid হিসেবে শুরু হবে</p></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="player-form">
+          <div class="form-grid">
+            <label class="form-label span-two">Player name <span class="required">*</span><input name="name" required maxlength="50" placeholder="Example: Shakib Rahman" /></label>
+            <label class="form-label">Age <span class="required">*</span><input name="age" type="number" required min="15" max="60" placeholder="Example: 24" /></label>
+            <label class="form-label">Position <span class="required">*</span><select name="position" required><option value="">Select a position</option><option value="Goalkeeper">Goalkeeper</option><option value="Defender">Defender</option><option value="Midfielder">Midfielder</option><option value="Forward">Forward</option></select></label>
+            <label class="form-label">Jersey number <span class="required">*</span><input name="jerseyNumber" type="number" required min="0" max="99" step="1" placeholder="Example: 10" /></label>
+            <label class="form-label">জার্সি সাইজ <span class="required">*</span><select name="jerseySize" required><option value="">সাইজ বাছাই করুন</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="3XL">3XL</option></select></label>
+            <label class="form-label span-two">প্লেয়ারের ছবি<input name="photo" type="file" accept="image/*" /><small class="field-hint">ঐচ্ছিক · JPG, PNG বা WebP ছবি দিন।</small></label>
+          </div>
+          <div class="form-error hidden" id="player-form-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary close-modal">বাতিল</button><button type="submit" class="button button-primary">রেজিস্টার করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="team-modal-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="team-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">লিগ সেটআপ</p><h2 id="team-modal-title">নতুন টিম তৈরি করুন</h2><p class="modal-fee-hint">টিম রেজিস্ট্রেশন ফি <strong id="team-create-fee">৳১০০</strong> · পেমেন্ট Unpaid হিসেবে শুরু হবে</p></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="team-form">
+          <label class="form-label">টিমের নাম <span class="required">*</span><input name="name" required maxlength="40" placeholder="Example: Dhaka Falcons" /></label>
+          <label class="form-label">টিমের সংক্ষিপ্ত নাম <input name="shortName" maxlength="3" placeholder="Example: DFC" /></label>
+          <label class="form-label">সর্বোচ্চ প্লেয়ার সংখ্যা <span class="required">*</span><input name="playerCapacity" type="number" required min="1" max="99" step="1" value="18" /><small class="field-hint">এই টিমে সর্বোচ্চ যতজন প্লেয়ার নেওয়া যাবে।</small></label>
+          <label class="form-label">টিম লোগো<input name="logo" type="file" accept="image/*" /><small class="field-hint">একটি ছবি বাছুন; ছোট করে ব্রাউজারে সংরক্ষণ হবে।</small></label>
+          <label class="form-label">কোচের নাম<input name="coach" maxlength="50" placeholder="ঐচ্ছিক" /></label>
+          <label class="form-label">হোম গ্রাউন্ড<input name="homeGround" maxlength="60" placeholder="ঐচ্ছিক" /></label>
+          <label class="form-label">টিম পরিচিতি<textarea name="description" rows="3" maxlength="240" placeholder="টিম সম্পর্কে সংক্ষেপে লিখুন (ঐচ্ছিক)"></textarea></label>
+          <div class="form-error hidden" id="team-form-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary close-modal">বাতিল</button><button type="submit" class="button button-primary">টিম তৈরি করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="match-modal-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="match-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">সিজন ২০২৬ · ফিক্সচার</p><h2 id="match-modal-title">নতুন ম্যাচ তৈরি করুন</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="match-form">
+          <div class="form-grid">
+            <label class="form-label">হোম টিম <span class="required">*</span><select name="homeTeamId" id="match-home-team" required></select></label>
+            <label class="form-label">অ্যাওয়ে টিম <span class="required">*</span><select name="awayTeamId" id="match-away-team" required></select></label>
+            <label class="form-label span-two">ম্যাচের তারিখ ও সময় <span class="required">*</span><input name="dateTime" type="datetime-local" required /></label>
+            <label class="form-label span-two">ম্যাচ কত মিনিটের <span class="required">*</span><input name="durationMinutes" type="number" min="1" max="300" step="1" value="90" required /><small class="field-hint">যেমন: ৯০ মিনিট</small></label>
+            <label class="form-label span-two">ম্যাচের অবস্থা <span class="required">*</span><select name="status" required><option value="scheduled">Scheduled · নির্ধারিত</option><option value="live">Live · চলমান</option><option value="completed">Completed · শেষ</option></select></label>
+            <div class="match-elapsed-fields hidden span-two" id="match-elapsed-fields"><label class="form-label">এখন পর্যন্ত খেলা হয়েছে (মিনিট) <span class="required">*</span><input name="elapsedMinutes" type="number" min="0" max="300" step="1" value="0" inputmode="numeric" /></label><small class="field-hint span-two">Live ম্যাচে ইতিমধ্যে যত মিনিট খেলা হয়েছে লিখুন।</small></div>
+            <div class="match-score-fields hidden span-two" id="match-score-fields"><label class="form-label">হোম টিমের গোল <span class="required">*</span><input name="homeGoals" type="number" min="0" max="99" step="1" inputmode="numeric" /></label><label class="form-label">অ্যাওয়ে টিমের গোল <span class="required">*</span><input name="awayGoals" type="number" min="0" max="99" step="1" inputmode="numeric" /></label><p class="field-hint span-two">Completed সিলেক্ট করলে দুই দলের স্কোর দিতে হবে; স্কোর থেকে বিজয়ী বা ড্র নির্ধারণ হবে।</p></div>
+          </div>
+          <div class="form-error hidden" id="match-form-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary close-modal">বাতিল</button><button type="submit" class="button button-primary" id="match-submit">ম্যাচ সেভ করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="tournament-modal-backdrop" role="presentation">
+      <section class="modal tournament-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">সিজন ২০২৬ · টুর্নামেন্ট সেটআপ</p><h2 id="tournament-modal-title">নতুন টুর্নামেন্ট</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="tournament-form">
+          <label class="form-label">Tournament name <span class="required">*</span><input name="name" required maxlength="50" placeholder="Example: Season 1 Cup" /></label>
+          <label class="form-label">ফরম্যাট <span class="required">*</span><select name="format" required><option value="single_elimination">Single elimination · নকআউট ব্র্যাকেট</option><option value="round_robin">Round robin · লিগ ফরম্যাট</option></select></label>
+          <fieldset class="tournament-team-picker"><legend>অংশগ্রহণকারী টিম <span class="required">*</span></legend><p class="field-hint">টিমের তালিকার ক্রম অনুযায়ী ফিক্সচার তৈরি হবে। নকআউটে প্রয়োজন হলে বাই দেওয়া হবে।</p><div id="tournament-team-options"></div></fieldset>
+          <div class="form-error hidden" id="tournament-form-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary close-modal">বাতিল</button><button type="submit" class="button button-primary">ব্র্যাকেট তৈরি করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="tournament-match-modal-backdrop" role="presentation">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="tournament-match-title">
+        <div class="modal-heading"><div><p class="eyebrow" id="tournament-match-round">টুর্নামেন্ট ম্যাচ</p><h2 id="tournament-match-title">ম্যাচের ফলাফল</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <form id="tournament-match-form">
+          <div class="tournament-match-teams"><strong id="tournament-match-home"></strong><span>VS</span><strong id="tournament-match-away"></strong></div>
+          <label class="form-label">ম্যাচের অবস্থা <span class="required">*</span><select name="status" required><option value="scheduled">Scheduled · নির্ধারিত</option><option value="live">Live · চলমান</option><option value="completed">Completed · শেষ</option></select></label>
+          <div class="match-score-fields hidden" id="tournament-match-score-fields"><label class="form-label"><span id="tournament-home-label">হোম টিম</span> গোল<input name="homeGoals" type="number" min="0" max="99" step="1" inputmode="numeric" /></label><label class="form-label"><span id="tournament-away-label">অ্যাওয়ে টিম</span> গোল<input name="awayGoals" type="number" min="0" max="99" step="1" inputmode="numeric" /></label><p class="field-hint">Completed করলে দুই দলের স্কোর দিতে হবে।</p></div>
+          <label class="form-label hidden" id="tournament-tiebreaker-field">ড্র হলে টাইব্রেকারে বিজয়ী <select name="winnerTeamId"><option value="">বিজয়ী টিম বাছাই করুন</option></select></label>
+          <div class="form-error hidden" id="tournament-match-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary close-modal">বাতিল</button><button type="submit" class="button button-primary">ফলাফল সেভ করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="team-profile-modal-backdrop" role="presentation">
+      <section class="modal team-profile-modal" role="dialog" aria-modal="true" aria-labelledby="team-profile-title">
+        <div class="modal-heading"><div><p class="eyebrow">টিম পরিচিতি · সিজন ২০২৬</p><h2 id="team-profile-title">টিম প্রোফাইল</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <div id="team-profile-view"></div>
+        <form class="hidden" id="team-profile-form">
+          <div class="team-profile-edit-heading"><strong>প্রোফাইল এডিট করুন</strong><span>তথ্যগুলো আপনার টিমের প্রোফাইলে দেখাবে।</span></div>
+          <label class="form-label">টিমের নাম <input name="name" required maxlength="40" /></label>
+          <label class="form-label">সংক্ষিপ্ত নাম <input name="shortName" maxlength="3" /></label>
+          <label class="form-label">কোচের নাম<input name="coach" maxlength="50" placeholder="ঐচ্ছিক" /></label>
+          <label class="form-label">হোম গ্রাউন্ড<input name="homeGround" maxlength="60" placeholder="ঐচ্ছিক" /></label>
+          <label class="form-label">টিম পরিচিতি<textarea name="description" rows="3" maxlength="240" placeholder="টিম সম্পর্কে সংক্ষেপে লিখুন"></textarea></label>
+          <label class="form-label">টিম লোগো<input name="logo" type="file" accept="image/*" /><small class="field-hint">নতুন ছবি বাছলে বর্তমান লোগো বদলে যাবে।</small></label>
+          <div class="form-error hidden" id="team-profile-error" role="alert"></div>
+          <div class="modal-actions"><button type="button" class="button button-secondary" id="team-profile-cancel">বাতিল</button><button type="submit" class="button button-primary">প্রোফাইল সেভ করুন <span>→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="player-details-modal-backdrop" role="presentation">
+      <section class="modal player-details-modal" role="dialog" aria-modal="true" aria-labelledby="player-details-title">
+        <div class="modal-heading"><div><p class="eyebrow">টিম স্কোয়াড</p><h2 id="player-details-title">প্লেয়ার প্রোফাইল</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <div id="player-details-content"></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="album-modal-backdrop" role="presentation">
+      <section class="modal album-modal" role="dialog" aria-modal="true" aria-labelledby="album-modal-title">
+        <div class="modal-heading"><div><p class="eyebrow">টিম ফটো অ্যালবাম</p><h2 id="album-modal-title">টিমের অ্যালবাম</h2></div><button class="icon-button close-modal" aria-label="বন্ধ করুন">×</button></div>
+        <label class="form-label album-upload">নতুন ছবি যোগ করুন<input id="album-photo-input" type="file" accept="image/*" multiple /><small class="field-hint">একটি টিমে সর্বোচ্চ ৬টি ছবি রাখা যাবে।</small></label>
+        <div class="form-error hidden" id="album-form-error" role="alert"></div>
+        <div class="album-grid" id="album-grid"></div>
+        <div class="empty-state hidden album-empty" id="album-empty"><span class="empty-icon">▧</span><strong>অ্যালবামে এখনো কোনো ছবি নেই</strong><p>উপর থেকে টিমের ছবি যোগ করুন।</p></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop hidden" id="admin-profile-modal-backdrop" role="presentation">
+      <section class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="admin-profile-title">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">ACCOUNT SETTINGS</p>
+            <h2 id="admin-profile-title">Admin profile</h2>
+          </div>
+          <button class="icon-button close-modal" id="admin-profile-close" type="button" aria-label="Close admin profile">×</button>
+        </div>
+        <form id="admin-profile-form">
+          <label class="form-label">Display name
+            <input id="admin-profile-name" name="displayName" type="text" autocomplete="name" maxlength="50" required />
+          </label>
+          <label class="form-label">Account email
+            <input id="admin-profile-email" type="email" readonly />
+          </label>
+          <div class="form-error hidden" id="admin-profile-error" role="alert"></div>
+          <div class="modal-actions">
+            <button class="button button-secondary" id="admin-profile-cancel" type="button">Cancel</button>
+            <button class="button button-primary" id="admin-profile-save" type="submit">Save profile</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+    <script src="shared.js?v=20261202-player-category-management-1"></script>
+    <script src="locale.js?v=20261203-remove-backup-reset-1"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js?v=20261203-owner-notifications-1"></script>
+    <script src="dashboard-auth.js?v=20261203-admin-login-role-1"></script>
+    <script src="team-owner-login.js?v=20261203-owner-auth-2"></script>
+    <script src="team-owner-admin.js?v=20261202-team-owner-1"></script>
+  </body>
+</html>

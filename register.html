@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Register a player for the Football league." />
+    <title>Player Registration — Football</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261202-player-category-1" />
+  </head>
+  <body class="registration-page">
+    <main class="registration-shell">
+      <div class="registration-controls">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">☾</button>
+      </div>
+      <a class="brand registration-brand" href="index.html">
+        <span class="brand-mark"><span data-logo-fallback>F</span><img data-league-logo alt="লিগের লোগো" hidden /></span>
+        <span class="brand-copy"><strong data-league-name>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+      </a>
+      <section class="registration-card">
+        <div class="registration-heading">
+          <p class="eyebrow"><span data-season-name>২০২৬ · সিজন ১</span> · প্লেয়ার রেজিস্ট্রেশন</p>
+          <h1>লিগে যোগ দিন</h1>
+          <p class="muted">আপনার তথ্য জমা দিন। অ্যাডমিন অনুমোদনের পর ড্রাফটে যুক্ত হবেন।</p>
+          <div class="registration-fee-note"><span>প্লেয়ার রেজিস্ট্রেশন ফি</span><strong id="registration-fee-amount">৳১০০</strong><small>পেমেন্ট অ্যাডমিন যাচাই করবেন।</small></div>
+        </div>
+        <form id="public-player-form">
+          <div class="form-grid">
+            <label class="form-label span-two">প্লেয়ারের নাম <span class="required">*</span><input name="name" required maxlength="50" placeholder="Example: Shakib Rahman" /></label>
+            <label class="form-label">বয়স <span class="required">*</span><input name="age" type="number" required min="15" max="60" placeholder="Example: 24" /></label>
+            <label class="form-label">Position <span class="required">*</span><select name="position" required><option value="">Select a position</option><option value="Goalkeeper">Goalkeeper</option><option value="Defender">Defender</option><option value="Midfielder">Midfielder</option><option value="Forward">Forward</option></select></label>
+            <label class="form-label">জার্সি নম্বর <span class="required">*</span><input name="jerseyNumber" type="number" required min="0" max="99" step="1" placeholder="Example: 10" /></label>
+            <label class="form-label">জার্সি সাইজ <span class="required">*</span><select name="jerseySize" required><option value="">সাইজ বাছাই করুন</option><option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="3XL">3XL</option></select></label>
+            <label class="form-label span-two">প্লেয়ারের ছবি<input name="photo" type="file" accept="image/*" /><small class="field-hint">ঐচ্ছিক · JPG, PNG বা WebP ছবি দিন।</small></label>
+          </div>
+          <div class="form-error hidden" id="registration-error" role="alert"></div>
+          <button class="button button-primary registration-submit" type="submit">রেজিস্ট্রেশন করুন <span>→</span></button>
+        </form>
+        <div class="registration-success hidden" id="registration-success" role="status" aria-live="polite">
+          <span class="success-icon">✓</span>
+          <h2>রেজিস্ট্রেশন জমা হয়েছে!</h2>
+          <p id="registration-success-message"></p>
+          <button class="button button-secondary" id="register-another" type="button">আরেকজন প্লেয়ার রেজিস্টার করুন</button>
+        </div>
+      </section>
+    </main>
+    <script src="shared.js?v=20261202-player-category-management-1"></script>
+    <script src="locale.js?v=20261201-english-3"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-client.js?v=20261202-player-category-1"></script>
+    <script src="register.js?v=20261202-registration-category-default-1"></script>
+  </body>
+</html>

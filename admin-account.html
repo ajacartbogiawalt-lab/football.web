@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Create the authorized administrator account for Football." />
+    <title>Create Admin Account — Football</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261202-premium-auth-2" />
+  </head>
+  <body>
+    <section class="login-page firebase-auth-gate admin-account-page" aria-label="Create the admin account">
+      <main class="login-shell">
+        <aside class="login-art" aria-hidden="true">
+          <a class="brand login-brand" href="admin-login.html">
+            <span class="brand-mark">F</span>
+            <span class="brand-copy"><strong>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+          </a>
+          <div class="login-art-copy">
+            <span class="login-overline"><span class="live-dot"></span> LEAGUE MANAGEMENT</span>
+            <h1>One account.<br /><span>Your league.</span></h1>
+            <p>Set up secure administrator access to manage your football league.</p>
+          </div>
+          <div class="login-art-visual">
+            <div class="login-pitch"><span class="pitch-halfway"></span><span class="pitch-center-circle"></span><span class="pitch-center-spot"></span><span class="pitch-box pitch-box-left"></span><span class="pitch-box pitch-box-right"></span><span class="login-football">⚽</span></div>
+            <div class="login-art-card"><span>SECURE ACCESS</span><strong>Admin account setup</strong></div>
+            <div class="login-art-score"><span>FOOTBALL · 2026</span><strong>Ready for kickoff</strong></div>
+          </div>
+          <p class="login-art-footer"><span>ONE VERIFIED ADMIN</span><span>SECURED BY FIREBASE</span></p>
+        </aside>
+        <section class="login-panel">
+          <div class="login-panel-inner">
+            <a class="brand login-mobile-brand" href="admin-login.html">
+              <span class="brand-mark">F</span>
+              <span class="brand-copy"><strong>Football</strong><small>ফুটবল ম্যানেজমেন্ট</small></span>
+            </a>
+            <div class="login-heading">
+              <span class="login-lock-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-9 0h9.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h.5Zm4.5 4v3" />
+                </svg>
+              </span>
+              <p class="eyebrow">ADMIN ACCOUNT SETUP</p>
+              <h2>Create your admin account</h2>
+              <p class="muted">Use your authorized email and choose a secure password.</p>
+            </div>
+            <div class="login-security-note">
+              <span class="login-security-icon" aria-hidden="true">✓</span>
+              <span><strong>Restricted access</strong><small>Only the configured admin email can access the dashboard.</small></span>
+            </div>
+            <form class="login-form" id="admin-account-form">
+              <label class="form-label">Admin email
+                <input name="email" type="email" autocomplete="username" required />
+              </label>
+              <label class="form-label">Create password
+                <input name="password" type="password" autocomplete="new-password" minlength="8" required />
+              </label>
+              <label class="form-label">Confirm password
+                <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+              </label>
+              <button class="button button-primary login-submit" type="submit">
+                <span class="login-submit-label">Create admin account</span>
+                <b class="login-submit-arrow" aria-hidden="true">→</b>
+                <span class="login-submit-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </form>
+            <p class="login-help"><span aria-hidden="true">ⓘ</span><span>Firebase will email a verification link. Verify your email before signing in.</span></p>
+            <div class="login-message hidden" id="admin-account-message" role="status" aria-live="polite"></div>
+            <a class="login-back-link" href="admin-login.html">← Back to admin sign in</a>
+          </div>
+        </section>
+      </main>
+    </section>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin-account.js?v=20261202-2"></script>
+  </body>
+</html>
