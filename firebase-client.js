@@ -1,4 +1,5 @@
 (function () {
+  const { migratePaymentFields } = window.MathKortaShared;
   const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(window.FIREBASE_CONFIG);
   const auth = app.auth();
   const db = app.firestore();
@@ -213,7 +214,7 @@
   }
 
   async function initializeAdminData(initialState, storageKey) {
-    const state = await db.runTransaction(async (transaction) => {
+    const storedState = await db.runTransaction(async (transaction) => {
       const snapshot = await transaction.get(stateRef);
       if (snapshot.exists) return snapshot.data();
       const firstState = JSON.parse(JSON.stringify(initialState));
@@ -221,6 +222,9 @@
       return firstState;
     });
 
+    const serializedState = JSON.stringify(storedState);
+    const state = migratePaymentFields(storedState);
+    const stateChanged = JSON.stringify(state) !== serializedState;
     const profileSnapshots = await Promise.all(state.teams.map((team) => teamProfilesRef.doc(team.id).get()));
     const profileBatch = db.batch();
     let profileStateChanged = false;
@@ -233,7 +237,7 @@
       }
     });
     if (profileSnapshots.some((snapshot) => !snapshot.exists)) await profileBatch.commit();
-    if (profileStateChanged) await stateRef.set(state);
+    if (stateChanged || profileStateChanged) await stateRef.set(state);
 
     await publicSettingsRef.set(publicSettingsFromState(state));
     const pending = await db.collection("registrations").where("status", "==", "pending").get();

@@ -45,7 +45,16 @@
             <a class="button button-secondary login-registration-button" href="register.html">
               <span aria-hidden="true">＋</span><span>Player registration</span><b aria-hidden="true">→</b>
             </a>
-            <button class="login-admin-toggle" id="admin-login-toggle" type="button" aria-expanded="false" aria-controls="admin-login-content">
+            <button class="login-admin-toggle team-owner-admin-entry login-choice-button" id="team-owner-login-toggle" type="button" aria-expanded="false" aria-controls="team-owner-login-content" data-login-target="team-owner">
+              <span class="login-admin-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0" />
+                </svg>
+              </span>
+              <span class="login-admin-toggle-copy"><strong>Team Owner Login</strong><small>Sign in to manage your team</small></span>
+              <b aria-hidden="true">⌄</b>
+            </button>
+            <button class="login-admin-toggle login-choice-button" id="admin-login-toggle" type="button" aria-expanded="false" aria-controls="admin-login-content" data-login-target="admin">
               <span class="login-admin-toggle-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path d="M7.5 10V7.5a4.5 4.5 0 0 1 9 0V10m-9 0h9.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h.5Zm4.5 4v3" />
@@ -54,7 +63,7 @@
               <span class="login-admin-toggle-copy"><strong>Admin Login</strong><small>Authorized admin access</small></span>
               <b aria-hidden="true">⌄</b>
             </button>
-            <div class="login-admin-content" id="admin-login-content" hidden>
+            <div class="login-admin-content login-choice-panel" id="admin-login-content" hidden>
               <div class="login-heading">
                 <p class="eyebrow">ADMIN ACCESS</p>
                 <h2>Sign in to your dashboard</h2>
@@ -94,7 +103,7 @@
               </a>
               <div class="login-message hidden" id="firebase-auth-message" role="status" aria-live="polite"></div>
             </div>
-            <section class="team-owner-auth login-page-team-owner" id="team-owner-login">
+            <section class="team-owner-auth login-choice-panel" id="team-owner-login-content" hidden>
               <p class="eyebrow">TEAM OWNER ACCESS</p>
               <h1>Sign in to your team</h1>
               <p class="muted">Use the email address that received your password setup link.</p>
@@ -717,9 +726,10 @@
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
     <script src="firebase-config.js"></script>
-    <script src="firebase-client.js?v=20261203-owner-notifications-1"></script>
-    <script src="dashboard-auth.js?v=20261203-admin-login-role-1"></script>
+    <script src="firebase-client.js?v=20261205-firestore-state-migration-1"></script>
+    <script src="dashboard-auth.js?v=20261205-main-login-routing-1"></script>
     <script src="team-owner-login.js?v=20261203-owner-auth-2"></script>
     <script src="team-owner-admin.js?v=20261202-team-owner-1"></script>
+    <script src="login-switch.js"></script>
   </body>
 </html>

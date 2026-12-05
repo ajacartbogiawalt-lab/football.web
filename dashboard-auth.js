@@ -4,8 +4,6 @@
   const gate = document.querySelector("#firebase-auth-gate");
   const form = document.querySelector("#firebase-login-form");
   const message = document.querySelector("#firebase-auth-message");
-  const adminLoginToggle = document.querySelector("#admin-login-toggle");
-  const adminLoginContent = document.querySelector("#admin-login-content");
   const emailInput = form.querySelector('input[name="email"]');
   const forgotPasswordButton = document.querySelector("#firebase-forgot-password");
   const submitButton = form.querySelector('button[type="submit"]');
@@ -31,12 +29,27 @@
     message.classList.toggle("is-success", Boolean(text) && isSuccess);
   }
 
-  adminLoginToggle.addEventListener("click", () => {
-    const isExpanded = adminLoginToggle.getAttribute("aria-expanded") === "true";
-    adminLoginToggle.setAttribute("aria-expanded", String(!isExpanded));
-    adminLoginContent.hidden = isExpanded;
-    if (!isExpanded) emailInput.focus();
-  });
+  function getFirestoreErrorMessage(error) {
+    const code = String(error?.code || "").split("/").pop();
+    const detail = [error?.name, error?.message]
+      .filter((value) => typeof value === "string" && value.trim())
+      .join(": ")
+      .replace(/\s+/g, " ")
+      .slice(0, 180);
+    if (code === "permission-denied") {
+      return "Firestore denied access. Verify the Admin email and deploy the rules from firestore.rules.";
+    }
+    if (code === "failed-precondition" || code === "not-found") {
+      return "Cloud Firestore is not set up for this project. Create a Firestore database in the Firebase console, then try again.";
+    }
+    if (code === "unavailable" || code === "deadline-exceeded") {
+      return "Could not reach Cloud Firestore. Check your internet connection and Firebase service status, then try again.";
+    }
+    const summary = code
+      ? `Could not load league data from Firestore (error: ${code}).`
+      : "Could not load league data from Firestore.";
+    return `${summary}${detail ? ` Details: ${detail}.` : ""} Check the Firebase project setup and deployed rules.`;
+  }
 
   function renderAdminProfile(user) {
     const displayName = user?.displayName?.trim() || "Admin";
@@ -237,7 +250,7 @@
     }
 
     if (!isAdmin(user)) {
-      window.location.replace("team-owner.html");
+      window.location.replace("team-owner-dashboard.html");
       return;
     }
 
@@ -253,7 +266,7 @@
       console.error("Could not load league data from Firestore:", error);
       document.body.classList.remove("firebase-authenticated");
       gate.hidden = false;
-      showMessage("Firestore is unavailable or the data could not be loaded. Enable Firestore in the Firebase console and deploy the rules.");
+      showMessage(getFirestoreErrorMessage(error));
       setSubmitting(false);
     }
   }, (error) => {

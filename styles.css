@@ -4043,10 +4043,11 @@ body:not(.firebase-authenticated) > .main-content { display: none !important; }
 .team-owner-account-team > div { display: grid; gap: 3px; }
 .team-owner-account-team strong { color: #33463a; font-size: 12px; }
 .team-owner-account-team small { color: #89968b; font-size: 9px; }
-.team-owner-create-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-.team-owner-create-form input { min-width: 0; min-height: 38px; padding: 0 10px; border: 1px solid #e0e9df; border-radius: 9px; background: #fff; color: #34463a; font: inherit; font-size: 10px; }
+.team-owner-create-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; }
+.team-owner-create-form input { min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid #e0e9df; border-radius: 9px; background: #fff; color: #34463a; font: inherit; font-size: 11px; }
 .team-owner-create-form .button,
 .team-owner-account-actions .button { min-height: 38px; padding: 0 10px; border-radius: 9px; font-size: 9px; white-space: nowrap; }
+.team-owner-create-form .button { width: 110px; min-height: 34px; padding: 0 6px; font-size: 8px; white-space: normal; }
 .team-owner-account-details { display: grid; gap: 7px; }
 .team-owner-account-details > strong { color: #425748; font-size: 10px; overflow-wrap: anywhere; }
 .team-owner-account-status { color: #50814d; font-size: 9px; font-weight: 700; }
@@ -4123,7 +4124,7 @@ body:not(.firebase-authenticated) > .main-content { display: none !important; }
 @media (max-width: 720px) {
   .team-owner-account-list { grid-template-columns: 1fr; }
   .team-owner-create-form { grid-template-columns: 1fr; }
-  .team-owner-create-form .button { width: 100%; }
+  .team-owner-create-form .button { justify-self: start; }
 }
 @media (max-width: 520px) {
   .team-owner-page { padding: 15px 12px; }
@@ -4582,6 +4583,10 @@ body:not(.firebase-authenticated) > .main-content { display: none !important; }
 }
 .team-owner-registration-link { width: min(100%, 460px); margin: 0 auto; }
 .team-owner-admin-entry { width: min(100%, 460px); margin: 14px auto 0; }
+.login-choice-panel { display: none; }
+.login-choice-panel:not([hidden]) { display: block; }
+.login-choice-panel[hidden] { display: none; }
+.login-choice-panel.team-owner-auth { width: 100%; margin: 24px 0 0; }
 .team-owner-auth { margin-top: 18px; }
 .team-owner-menu { display: flex; gap: 8px; overflow-x: auto; padding: 5px; border: 1px solid #e3ebe0; border-radius: 14px; background: #fff; }
 .team-owner-menu button { flex: 1 0 auto; min-height: 42px; padding: 0 15px; border: 0; border-radius: 10px; background: transparent; color: #607162; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
